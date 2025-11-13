@@ -1,0 +1,27 @@
+{% extends "auction/base.html" %}
+
+{% block title %}Vélemény küldése{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Vélemény küldése</h1>
+
+<form method="POST" class="mb-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary mt-2">Küldés</button>
+</form>
+
+<h3>Korábbi vélemények</h3>
+<ul class="list-group">
+    {% for v in velemenyek %}
+        <li class="list-group-item">
+            <strong>{{ v.nev }}</strong> ({{ v.email }})<br>
+            <small>{{ v.kuldve }}</small><br>
+            <p>{{ v.uzenet }}</p>
+        </li>
+    {% empty %}
+        <p>Még nincs vélemény.</p>
+    {% endfor %}
+</ul>
+
+{% endblock %}

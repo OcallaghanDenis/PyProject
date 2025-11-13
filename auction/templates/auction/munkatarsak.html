@@ -1,0 +1,26 @@
+{% extends "auction/base.html" %}
+
+{% block title %}Munkatársak{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Munkatársaink</h1>
+
+<div class="row">
+    {% for m in munkatarsak %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            {% if m.kep %}
+            <img src="{{ m.kep.url }}" class="card-img-top" style="height:250px; object-fit:cover;">
+            {% else %}
+            <img src="https://via.placeholder.com/400x250?text=Nincs+kép" class="card-img-top">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ m.nev }}</h5>
+                <p class="card-text">{{ m.beosztas }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
