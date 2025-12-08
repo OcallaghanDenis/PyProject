@@ -1,0 +1,25 @@
+{% extends "auction/base.html" %}
+
+{% block title %}Licit – {{ targy.megnevezes }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{{ targy.megnevezes }}</h1>
+
+<img src="{{ targy.kep.url }}" style="max-width:300px;" class="mb-3">
+
+<p><strong>Induló ár:</strong> {{ targy.indulo_ar }} Ft</p>
+<p><strong>Jelenlegi legmagasabb licit:</strong> {{ targy.legmagasabb_licit }} Ft</p>
+
+{% if uzenet %}
+<div class="alert alert-info mt-3">{{ uzenet }}</div>
+{% endif %}
+
+<h3 class="mt-4">Tegyen licitet:</h3>
+
+<form method="POST" class="mt-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">Licit küldése</button>
+</form>
+
+{% endblock %}

@@ -18,7 +18,11 @@
                 <h5 class="card-title">{{ m.megnevezes }}</h5>
                 <p><strong>Típus:</strong> {{ m.tipus }}</p>
                 <p><strong>Induló ár:</strong> {{ m.indulo_ar }} Ft</p>
+                <p><strong>Legmagasabb licit:</strong> {{ m.legmagasabb_licit }} Ft</p>
                 <p><strong>Árverés:</strong> {{ m.arveres_ideje }}</p>
+                <a href="/licit/{{ m.id }}/" class="btn btn-success w-100 mt-2">
+                Licitálok
+                </a>
             </div>
         </div>
     </div>

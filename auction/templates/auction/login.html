@@ -1,0 +1,17 @@
+{% extends "auction/base.html" %}
+{% block title %}Bejelentkezés{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Bejelentkezés</h1>
+
+<form method="POST" class="card p-4 shadow-sm" style="max-width:400px;">
+    {% csrf_token %}
+    <label>Felhasználónév:</label>
+    <input type="text" name="username" class="form-control">
+
+    <label class="mt-3">Jelszó:</label>
+    <input type="password" name="password" class="form-control">
+
+    <button class="btn btn-primary w-100 mt-3">Bejelentkezés</button>
+</form>
+{% endblock %}
