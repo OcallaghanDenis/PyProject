@@ -1,14 +1,21 @@
 {% extends "auction/base.html" %}
+{% load filters %}
 
 {% block title %}Licit – {{ targy.megnevezes }}{% endblock %}
 
 {% block content %}
 <h1 class="mb-4">{{ targy.megnevezes }}</h1>
 
-<img src="{{ targy.kep.url }}" style="max-width:300px;" class="mb-3">
+{% if m.kep %}
+    <img src="{{ m.kep.url }}" class="card-img-top">
+{% else %}
+    <img src="https://via.placeholder.com/400x250?text=Nincs+kép" class="card-img-top">
+{% endif %}
 
-<p><strong>Induló ár:</strong> {{ targy.indulo_ar }} Ft</p>
-<p><strong>Jelenlegi legmagasabb licit:</strong> {{ targy.legmagasabb_licit }} Ft</p>
+
+<p><strong>Induló ár:</strong> {{ targy.indulo_ar|euro }}</p>
+<p><strong>Jelenlegi legmagasabb licit:</strong> {{ targy.legmagasabb_licit|euro }}</p>
+
 
 {% if uzenet %}
 <div class="alert alert-info mt-3">{{ uzenet }}</div>

@@ -6,7 +6,6 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.core.paginator import Paginator
-
 from .models import Mutargy, Velemeny, Munkatars, Licit
 from .forms import LicitForm, VelemenyForm, RegisterForm
 
@@ -21,15 +20,34 @@ def elerhetoseg(request):
     return render(request, 'auction/elerhetoseg.html')
 
 def mutargyak(request):
+
+    # 🔍 Kereső mező
+    keres = request.GET.get('keres', '')  
+
+    # 🔽 Szűrő (típus)
+    tipus_szuro = request.GET.get('tipus', '')
+
     queryset = Mutargy.objects.all().order_by('arveres_ideje')
 
-    paginator = Paginator(queryset, 6)  # 6 tárgy / oldal, nyugodtan átírhatod
+    # Ha van keresőkifejezés → szűrünk névre
+    if keres:
+        queryset = queryset.filter(megnevezes__icontains=keres)
+
+    # Ha van típus szűrés → szűrünk típusra
+    if tipus_szuro:
+        queryset = queryset.filter(tipus=tipus_szuro)
+
+    # LAPOZÁS
+    paginator = Paginator(queryset, 6)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
     return render(request, 'auction/mutargyak.html', {
         'page_obj': page_obj,
+        'keres': keres,
+        'tipus_szuro': tipus_szuro,
     })
+
 
 def velemeny(request):
     if request.method == 'POST':
@@ -167,3 +185,5 @@ def stop_auction(request, id):
     targy.save()
 
     return redirect('/mutargyak/')
+def custom_404(request, exception):
+    return render(request, "404.html", status=404)
