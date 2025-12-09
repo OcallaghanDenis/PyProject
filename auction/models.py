@@ -20,6 +20,8 @@ class Mutargy(models.Model):
     aktiv_aukcio = models.BooleanField(default=False)
     nyertes = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL)
     nyertes_licit = models.IntegerField(null=True, blank=True)
+    kiemelt = models.BooleanField(default=False)
+
 
     def __str__(self):
         return f"{self.megnevezes} ({self.tipus})"

@@ -1,16 +1,59 @@
 {% extends "auction/base.html" %}
+{% load filters %}
+
 {% block title %}Bemutatkozás{% endblock %}
 
 {% block content %}
-<div class="text-center">
-    <h1 class="mb-3">Üdvözli Önt a BidSphere Aukciós Ház</h1>
 
-    <p class="lead" style="max-width:650px; margin:auto;">
-        A BidSphere egy modern, digitális aukciós platform, ahol 
-        műtárgyak, ékszerek és régiségek kerülnek árverésre világszínvonalú környezetben.
-        Célunk, hogy minden licitálás átlátható, biztonságos és könnyen kezelhető legyen.
-    </p>
+<h1 class="text-center mb-4">Üdvözöljük a BidSphere aukciós házban</h1>
 
-    <a class="btn btn-primary btn-lg mt-3" href="/mutargyak/">Műtárgyak megtekintése</a>
+{% if kiemeltek %}
+
+<h3 class="text-center mb-3">Kiemelt műtárgyak</h3>
+
+<div id="kiemeltCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+
+        {% for t in kiemeltek %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            
+            {% if t.kep %}
+            <img src="{{ t.kep.url }}" class="d-block w-100" 
+                 style="height:480px; object-fit:cover; border-radius:10px;">
+            {% else %}
+            <img src="https://via.placeholder.com/1200x480?text=Kiemelt+m%C5%B1t%C3%A1rgy" 
+                 class="d-block w-100" style="height:480px; object-fit:cover;">
+            {% endif %}
+
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                <h5>{{ t.megnevezes }}</h5>
+                <p>Induló ár: {{ t.indulo_ar|euro }}  
+                   <br>Jelenlegi licit: {{ t.legmagasabb_licit|euro }}</p>
+                <a href="/licit/{{ t.id }}/" class="btn btn-primary">Licitálok</a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- ELŐRE-HÁTRA GOMBOK -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#kiemeltCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#kiemeltCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
 </div>
+
+{% endif %}
+
+<p class="lead text-center" style="max-width:700px; margin:auto;">
+    A BidSphere egy modern online aukciós platform, ahol műtárgyak, ékszerek
+    és régiségek kerülnek árverésre biztonságos és átlátható környezetben.
+</p>
+
 {% endblock %}

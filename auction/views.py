@@ -187,3 +187,9 @@ def stop_auction(request, id):
     return redirect('/mutargyak/')
 def custom_404(request, exception):
     return render(request, "404.html", status=404)
+
+def home(request):
+    kiemeltek = Mutargy.objects.filter(kiemelt=True)[:5]  # max 5 kiemelt tétel
+    return render(request, 'auction/home.html', {
+        'kiemeltek': kiemeltek
+    })

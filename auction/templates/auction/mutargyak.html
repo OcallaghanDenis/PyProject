@@ -62,32 +62,35 @@
 <!-- LAPOZÓ -->
 <nav aria-label="Műtárgyak lapozása">
   <ul class="pagination justify-content-center mt-4">
+
     {% if page_obj.has_previous %}
       <li class="page-item">
-        <a class="page-link" href="?page={{ page_obj.next_page_number }}&keres={{ keres }}&tipus={{ tipus_szuro }}">Következő</a>
+        <a class="page-link"
+           href="?page={{ page_obj.previous_page_number }}&keres={{ keres|default:'' }}&tipus={{ tipus|default:'' }}">
+           Előző
+        </a>
       </li>
     {% else %}
-      <li class="page-item disabled">
-        <span class="page-link">Előző</span>
-      </li>
+      <li class="page-item disabled"><span class="page-link">Előző</span></li>
     {% endif %}
 
     <li class="page-item disabled">
-      <span class="page-link">
-        Oldal {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
-      </span>
+      <span class="page-link">Oldal {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
     </li>
 
     {% if page_obj.has_next %}
       <li class="page-item">
-        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Következő</a>
+        <a class="page-link"
+           href="?page={{ page_obj.next_page_number }}&keres={{ keres|default:'' }}&tipus={{ tipus|default:'' }}">
+           Következő
+        </a>
       </li>
     {% else %}
-      <li class="page-item disabled">
-        <span class="page-link">Következő</span>
-      </li>
+      <li class="page-item disabled"><span class="page-link">Következő</span></li>
     {% endif %}
+
   </ul>
 </nav>
+
 
 {% endblock %}
