@@ -1,32 +1,28 @@
 {% extends "auction/base.html" %}
-{% load filters %}
 
 {% block title %}Licit – {{ targy.megnevezes }}{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">{{ targy.megnevezes }}</h1>
+<div class="card p-4 shadow" style="max-width:600px; margin:auto;">
 
-{% if m.kep %}
-    <img src="{{ m.kep.url }}" class="card-img-top">
-{% else %}
-    <img src="https://via.placeholder.com/400x250?text=Nincs+kép" class="card-img-top">
-{% endif %}
+    {% if targy.kep %}
+        <img src="{{ targy.kep.url }}" class="img-fluid mb-3 rounded">
+    {% endif %}
 
+    <h2 class="mb-3">{{ targy.megnevezes }}</h2>
 
-<p><strong>Induló ár:</strong> {{ targy.indulo_ar|euro }}</p>
-<p><strong>Jelenlegi legmagasabb licit:</strong> {{ targy.legmagasabb_licit|euro }}</p>
+    <p><strong>Induló ár:</strong> {{ targy.indulo_ar|euro }}</p>
+    <p><strong>Legmagasabb licit:</strong> {{ targy.legmagasabb_licit|euro }}</p>
 
+    {% if uzenet %}
+        <div class="alert alert-info mt-3">{{ uzenet }}</div>
+    {% endif %}
 
-{% if uzenet %}
-<div class="alert alert-info mt-3">{{ uzenet }}</div>
-{% endif %}
+    <form method="POST" class="mt-3">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary w-100">Licit küldése</button>
+    </form>
 
-<h3 class="mt-4">Tegyen licitet:</h3>
-
-<form method="POST" class="mt-3">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button class="btn btn-primary">Licit küldése</button>
-</form>
-
+</div>
 {% endblock %}

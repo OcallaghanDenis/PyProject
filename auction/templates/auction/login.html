@@ -1,17 +1,36 @@
 {% extends "auction/base.html" %}
+{% load static %}
+
 {% block title %}Bejelentkezés{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Bejelentkezés</h1>
+<div class="d-flex justify-content-center">
+    <div class="card shadow-lg p-4" style="max-width: 420px; width:100%;">
 
-<form method="POST" class="card p-4 shadow-sm" style="max-width:400px;">
-    {% csrf_token %}
-    <label>Felhasználónév:</label>
-    <input type="text" name="username" class="form-control">
+        <h2 class="text-center mb-4" style="color:#0D47A1;">Bejelentkezés</h2>
 
-    <label class="mt-3">Jelszó:</label>
-    <input type="password" name="password" class="form-control">
+        <form method="POST">
+            {% csrf_token %}
 
-    <button class="btn btn-primary w-100 mt-3">Bejelentkezés</button>
-</form>
+            <div class="form-group mb-3">
+                <label class="fw-semibold">Felhasználónév</label>
+                <input type="text" name="username" class="form-control" placeholder="Írd be a felhasználónevet">
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="fw-semibold">Jelszó</label>
+                <input type="password" name="password" class="form-control" placeholder="Jelszó">
+            </div>
+
+            <button class="btn btn-primary w-100 py-2 mt-2">Bejelentkezés</button>
+
+            <p class="text-center mt-3">
+                Nincs még fiókod?  
+                <a href="/register/" style="color:#1E88E5; font-weight:600;">Regisztráció</a>
+            </p>
+
+        </form>
+
+    </div>
+</div>
 {% endblock %}

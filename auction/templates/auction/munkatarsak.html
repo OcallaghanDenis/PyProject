@@ -3,24 +3,32 @@
 {% block title %}Munkatársak{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Munkatársaink</h1>
+<h1 class="mb-4 text-center">Munkatársaink</h1>
 
 <div class="row">
     {% for m in munkatarsak %}
-    <div class="col-md-4 mb-4">
-        <div class="card">
-            {% if m.kep %}
-            <img src="{{ m.kep.url }}" class="card-img-top" style="height:250px; object-fit:cover;">
-            {% else %}
-            <img src="https://via.placeholder.com/400x250?text=Nincs+kép" class="card-img-top">
-            {% endif %}
-            <div class="card-body">
-                <h5 class="card-title">{{ m.nev }}</h5>
-                <p class="card-text">{{ m.beosztas }}</p>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center p-3">
+
+                {% if m.kep %}
+                    <img src="{{ m.kep.url }}" class="rounded-circle mx-auto mb-3"
+                         style="width:120px; height:120px; object-fit:cover;">
+                {% else %}
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                         style="width:120px; height:120px; background:#E3F2FD;">
+                        <span style="font-size:2.5rem; color:#1E88E5;">
+                            {{ m.nev|first }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                <h5 class="card-title mb-1">{{ m.nev }}</h5>
+                <p class="text-muted">{{ m.beosztas }}</p>
+
             </div>
         </div>
-    </div>
+    {% empty %}
+        <p class="text-center">Jelenleg nincsenek megjeleníthető munkatársak.</p>
     {% endfor %}
 </div>
-
 {% endblock %}

@@ -1,13 +1,16 @@
 {% extends "auction/base.html" %}
 
-{% block title %}Oldal nem található - 404{% endblock %}
+{% block title %}Oldal nem található{% endblock %}
 
 {% block content %}
 <div class="text-center mt-5">
-    <h1 class="display-4 text-danger">404</h1>
-    <h3 class="mb-3">A keresett oldal nem található</h3>
-    <p class="text-muted">Lehet, hogy a lap törölve lett, vagy hibás címet adott meg.</p>
-
-    <a href="/" class="btn btn-primary mt-3">Vissza a kezdőlapra</a>
+    <h1 style="font-size:4rem; color:#1E88E5;">404</h1>
+    <h3 class="mb-3">Az oldal nem található</h3>
+    <p class="mb-4">
+        Lehet, hogy a keresett oldal már nem létezik, vagy elgépelte az URL-t.
+    </p>
+    <a href="/" class="btn btn-primary btn-lg">
+        Vissza a főoldalra
+    </a>
 </div>
 {% endblock %}

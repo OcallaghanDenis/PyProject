@@ -1,27 +1,55 @@
 {% extends "auction/base.html" %}
 
-{% block title %}Vélemény küldése{% endblock %}
+{% block title %}Vélemények{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Vélemény küldése</h1>
+<h1 class="mb-4 text-center">Vélemények</h1>
 
-<form method="POST" class="mb-4">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn btn-primary mt-2">Küldés</button>
-</form>
+<div class="row">
+    <!-- BAL: űrlap -->
+    <div class="col-md-5 mb-4">
+        <div class="card p-4 shadow-sm">
+            <h4 class="mb-3" style="color:#0D47A1;">Írja meg véleményét</h4>
 
-<h3>Korábbi vélemények</h3>
-<ul class="list-group">
-    {% for v in velemenyek %}
-        <li class="list-group-item">
-            <strong>{{ v.nev }}</strong> ({{ v.email }})<br>
-            <small>{{ v.kuldve }}</small><br>
-            <p>{{ v.uzenet }}</p>
-        </li>
-    {% empty %}
-        <p>Még nincs vélemény.</p>
-    {% endfor %}
-</ul>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Név</label>
+                    {{ form.nev }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">E-mail</label>
+                    {{ form.email }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Üzenet</label>
+                    {{ form.uzenet }}
+                </div>
 
+                <button class="btn btn-primary w-100 mt-2">Vélemény elküldése</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JOBB: korábbi vélemények -->
+    <div class="col-md-7 mb-4">
+        <div class="card p-4 shadow-sm" style="max-height:500px; overflow-y:auto;">
+            <h4 class="mb-3" style="color:#0D47A1;">Korábbi vélemények</h4>
+
+            {% if velemenyek %}
+                {% for v in velemenyek %}
+                    <div class="mb-3 pb-3 border-bottom">
+                        <strong>{{ v.nev }}</strong>
+                        <span class="text-muted" style="font-size:0.9rem;">
+                            – {{ v.kuldve|date:"Y.m.d H:i" }}
+                        </span>
+                        <p class="mt-2 mb-0">{{ v.uzenet }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Még nem érkezett vélemény.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
 {% endblock %}

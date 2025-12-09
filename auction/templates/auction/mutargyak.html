@@ -30,39 +30,29 @@
 <div class="row">
     {% for m in page_obj %}
     <div class="col-md-4 mb-4">
-        <div class="card h-100">
+    <div class="card h-100">
 
-            {% if m.kep %}
-                <img src="{{ m.kep.url }}" class="card-img-top">
-            {% else %}
-                <img src="https://via.placeholder.com/400x250?text=Nincs+kép" class="card-img-top">
-            {% endif %}
+        {% if m.kep %}
+            <img src="{{ m.kep.url }}" class="card-img-top" style="border-radius:12px 12px 0 0;">
+        {% else %}
+            <img src="https://via.placeholder.com/400x250?text=No+Image" class="card-img-top">
+        {% endif %}
 
-            <div class="card-body">
-                <h5 class="card-title">{{ m.megnevezes }}</h5>
-                <p><strong>Típus:</strong> {{ m.tipus }}</p>
-                <p><strong>Induló ár:</strong> {{ m.indulo_ar|euro }}</p>
-                <p><strong>Legmagasabb licit:</strong> {{ m.legmagasabb_licit|euro }}</p>
-                <p><strong>Árverés:</strong> {{ m.arveres_ideje }}</p>
+        <div class="card-body">
+            <h5 class="card-title">{{ m.megnevezes }}</h5>
 
-                <a href="/licit/{{ m.id }}/" class="btn btn-success w-100 mt-2">
-                    Licitálok
-                </a>
-                {% if request.user.is_authenticated and request.user|has_group:"arverezok" %}
-                    {% if not m.aktiv_aukcio %}
-                        <a href="/start_auction/{{ m.id }}/" class="btn btn-primary w-100 mt-2">
-                             Aukció indítása
-                        </a>
-                    {% else %}
-                         <a href="/stop_auction/{{ m.id }}/" class="btn btn-danger w-100 mt-2">
-                            Aukció lezárása
-                        </a>
-                    {% endif %}
-                {% endif %}
- 
-            </div>
+            <p class="card-text mb-1"><strong>Típus:</strong> {{ m.tipus }}</p>
+            <p class="card-text mb-1"><strong>Induló ár:</strong> {{ m.indulo_ar|euro }}</p>
+            <p class="card-text mb-1"><strong>Legmagasabb licit:</strong> {{ m.legmagasabb_licit|euro }}</p>
 
+            <a href="/licit/{{ m.id }}/" class="btn btn-primary w-100 mt-3">
+                Licitálok
+            </a>
         </div>
+
+    </div>
+</div>
+
     </div>
     {% empty %}
         <p>Nincs megjeleníthető műtárgy.</p>
