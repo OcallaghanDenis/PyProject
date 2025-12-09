@@ -3,29 +3,67 @@
 {% block title %}Műtárgyak{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Aukciós műtárgyak</h1>
+<h1 class="mb-4">Aukcióra benevezett műtárgyak</h1>
 
 <div class="row">
-    {% for m in mutargyak %}
+    {% for m in page_obj %}
     <div class="col-md-4 mb-4">
-        <div class="card">
+        <div class="card h-100">
+
             {% if m.kep %}
-                <img src="{{ m.kep.url }}" class="card-img-top" style="height:250px; object-fit:cover;">
+                <img src="{{ m.kep.url }}" class="card-img-top">
             {% else %}
                 <img src="https://via.placeholder.com/400x250?text=Nincs+kép" class="card-img-top">
             {% endif %}
+
             <div class="card-body">
                 <h5 class="card-title">{{ m.megnevezes }}</h5>
                 <p><strong>Típus:</strong> {{ m.tipus }}</p>
                 <p><strong>Induló ár:</strong> {{ m.indulo_ar }} Ft</p>
                 <p><strong>Legmagasabb licit:</strong> {{ m.legmagasabb_licit }} Ft</p>
                 <p><strong>Árverés:</strong> {{ m.arveres_ideje }}</p>
+
                 <a href="/licit/{{ m.id }}/" class="btn btn-success w-100 mt-2">
-                Licitálok
+                    Licitálok
                 </a>
             </div>
+
         </div>
     </div>
+    {% empty %}
+        <p>Nincs megjeleníthető műtárgy.</p>
     {% endfor %}
 </div>
+
+<!-- LAPOZÓ -->
+<nav aria-label="Műtárgyak lapozása">
+  <ul class="pagination justify-content-center mt-4">
+    {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Előző</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">Előző</span>
+      </li>
+    {% endif %}
+
+    <li class="page-item disabled">
+      <span class="page-link">
+        Oldal {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+      </span>
+    </li>
+
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Következő</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">Következő</span>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+
 {% endblock %}

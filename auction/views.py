@@ -1,14 +1,21 @@
+# Create your views here.
 from django.shortcuts import render, redirect
 from .models import Mutargy
 from .forms import LicitForm
-
-# Create your views here.
 from django.shortcuts import render
+from .models import Mutargy
+from .forms import VelemenyForm
+from .models import Velemeny
+from django.contrib.auth.decorators import login_required
+from .models import Munkatars
+from django.contrib.auth.models import User
+from django.contrib import messages
+from .forms import RegisterForm
+from django.contrib.auth import authenticate, login, logout
+from django.core.paginator import Paginator
 
 def home(request):
     return render(request, 'auction/home.html')
-
-
 
 def mutargyak(request):
     return render(request, 'auction/mutargyak.html')
@@ -16,14 +23,16 @@ def mutargyak(request):
 def elerhetoseg(request):
     return render(request, 'auction/elerhetoseg.html')
 
-from .models import Mutargy
-
 def mutargyak(request):
-    lista = Mutargy.objects.all()
-    return render(request, 'auction/mutargyak.html', {'mutargyak': lista})
+    queryset = Mutargy.objects.all().order_by('arveres_ideje')
 
-from .forms import VelemenyForm
-from .models import Velemeny
+    paginator = Paginator(queryset, 6)  # 6 tárgy / oldal, nyugodtan átírhatod
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    return render(request, 'auction/mutargyak.html', {
+        'page_obj': page_obj,
+    })
 
 def velemeny(request):
     if request.method == 'POST':
@@ -37,14 +46,9 @@ def velemeny(request):
     velemenyek = Velemeny.objects.order_by('-kuldve')
     return render(request, 'auction/velemeny.html', {'form': form, 'velemenyek': velemenyek})
 
-from .models import Munkatars
-
 def munkatarsak(request):
     lista = Munkatars.objects.all()
     return render(request, 'auction/munkatarsak.html', {'munkatarsak': lista})
-
-
-from django.contrib.auth.decorators import login_required
 
 @login_required(login_url='/login/')
 def licit(request, id):
@@ -71,9 +75,6 @@ def licit(request, id):
         'form': form,
         'uzenet': uzenet,
     })
-from django.contrib.auth.models import User
-from django.contrib import messages
-from .forms import RegisterForm
 
 def register(request):
     if request.method == 'POST':
@@ -89,9 +90,6 @@ def register(request):
         form = RegisterForm()
 
     return render(request, 'auction/register.html', {'form': form})
-
-
-from django.contrib.auth import authenticate, login, logout
 
 def login_view(request):
     if request.method == 'POST':
