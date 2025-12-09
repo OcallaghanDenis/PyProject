@@ -1,18 +1,15 @@
 # Create your views here.
 from django.shortcuts import render, redirect
-from .models import Mutargy
-from .forms import LicitForm
-from django.shortcuts import render
-from .models import Mutargy
-from .forms import VelemenyForm
-from .models import Velemeny
-from django.contrib.auth.decorators import login_required
-from .models import Munkatars
-from django.contrib.auth.models import User
+from django.http import HttpResponse
 from django.contrib import messages
-from .forms import RegisterForm
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
 from django.core.paginator import Paginator
+
+from .models import Mutargy, Velemeny, Munkatars, Licit
+from .forms import LicitForm, VelemenyForm, RegisterForm
+
 
 def home(request):
     return render(request, 'auction/home.html')
@@ -62,8 +59,18 @@ def licit(request, id):
 
             # Licit ellenőrzés
             if osszeg > targy.legmagasabb_licit and osszeg >= targy.indulo_ar:
+
+                # 🔥 Licit mentése adatbázisba
+                Licit.objects.create(
+                    targy=targy,
+                    felhasznalo=request.user,
+                    osszeg=osszeg
+                )
+
+                # 🔥 Legmagasabb licit frissítése gyors megjelenítéshez
                 targy.legmagasabb_licit = osszeg
                 targy.save()
+
                 uzenet = "Sikeres licit!"
             else:
                 uzenet = "A licitnek magasabbnak kell lennie, mint a jelenlegi ajánlat."
@@ -75,6 +82,7 @@ def licit(request, id):
         'form': form,
         'uzenet': uzenet,
     })
+
 
 def register(request):
     if request.method == 'POST':
@@ -111,3 +119,51 @@ def logout_view(request):
     logout(request)
     messages.info(request, "Sikeresen kijelentkeztél.")
     return redirect('/')
+
+def start_auction(request, id):
+    # Csak árverező csoport tagjai indíthatják
+    if not request.user.groups.filter(name="arverezok").exists():
+        return HttpResponse("Nincs jogosultságod az aukció indításához!", status=403)
+
+    targy = Mutargy.objects.get(id=id)
+    targy.aktiv_aukcio = True
+    targy.save()
+
+    return redirect('/mutargyak/')
+
+@login_required
+def stop_auction(request, id):
+    # Csak árverező csoport tagjai zárhatják le
+    if not request.user.groups.filter(name="arverezok").exists():
+        return HttpResponse("Nincs jogosultságod az aukció lezárásához!", status=403)
+
+    targy = Mutargy.objects.get(id=id)
+
+    # Megkeressük a legmagasabb licitet
+    utolso_licit = targy.licitek.order_by('-osszeg').first()
+
+    if not utolso_licit:
+        # nincs licit
+        targy.aktiv_aukcio = False
+        targy.nyertes = None
+        targy.nyertes_licit = None
+        targy.save()
+        return redirect('/mutargyak/')
+
+    # 🔥 Valódi nyertes mentése
+    targy.nyertes = utolso_licit.felhasznalo
+    targy.nyertes_licit = utolso_licit.osszeg
+    targy.aktiv_aukcio = False
+    targy.save()
+
+    return redirect('/mutargyak/')
+
+
+    # Ha volt licit, keressük meg a legmagasabb licitálót
+    # (egyszerűsített megoldás – csak azt a USER-t írjuk be, aki a legutóbbi licitet adta)
+    targy.aktiv_aukcio = False
+    targy.nyertes = request.user      # helyettesítjük a következő lépésben licitálóra
+    targy.nyertes_licit = targy.legmagasabb_licit
+    targy.save()
+
+    return redirect('/mutargyak/')

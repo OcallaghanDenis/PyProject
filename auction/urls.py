@@ -11,4 +11,7 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
+    path('start_auction/<int:id>/', views.start_auction, name='start_auction'),
+    path('stop_auction/<int:id>/', views.stop_auction, name='stop_auction'),
+
 ]
