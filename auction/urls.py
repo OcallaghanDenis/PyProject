@@ -13,5 +13,7 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     path('start_auction/<int:id>/', views.start_auction, name='start_auction'),
     path('stop_auction/<int:id>/', views.stop_auction, name='stop_auction'),
+    path('profil/', views.profil, name='profil'),
+
 
 ]

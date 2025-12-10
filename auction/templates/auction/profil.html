@@ -1,0 +1,42 @@
+{% extends "auction/base.html" %}
+
+{% block title %}Profilom{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Profilom</h1>
+
+<div class="card p-4 mb-4">
+    <h4>Felhasználói adatok</h4>
+    <p><strong>Név:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+
+    <a href="/admin/password_change/" class="btn btn-primary mt-2">
+        Jelszó megváltoztatása
+    </a>
+</div>
+
+<div class="card p-4">
+    <h4 class="mb-3">Licitjeim</h4>
+
+    {% if eredmenyek %}
+        <ul class="list-group">
+            {% for e in eredmenyek %}
+            <li class="list-group-item">
+
+                <strong>{{ e.targy.megnevezes }}</strong><br>
+                Licited: {{ e.licit.osszeg }} €
+
+                {% if e.en_vezetem %}
+                    <span class="badge bg-success ms-2">Te vezeted!</span>
+                {% else %}
+                    <span class="badge bg-danger ms-2">Túllicitáltak!</span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Még nem tettél licitet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

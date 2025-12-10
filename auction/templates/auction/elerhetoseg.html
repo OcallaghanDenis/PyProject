@@ -1,10 +1,191 @@
 {% extends "auction/base.html" %}
 
-{% block title %}Elérhetőség{% endblock %}
+{% block title %}Elérhetőségek{% endblock %}
 
 {% block content %}
-<h1 class="mb-3">Elérhetőségek</h1>
 
-<p><strong>Email:</strong> info@regisegaukcio.hu</p>
-<p><strong>Cím:</strong> 1051 Budapest, Fő utca 1.</p>
+<h1 class="mb-3 text-center">Lépjen kapcsolatba velünk</h1>
+<p class="text-center text-muted mb-5">
+    Kérdése van egy műtárggyal, licittel vagy aukciónkkal kapcsolatban?
+    Írjon nekünk bizalommal – munkatársaink rövid időn belül válaszolnak.
+</p>
+
+<div class="row g-4">
+
+    <!-- BAL OSZLOP: Elérhetőségi kártyák + Térkép -->
+    <div class="col-lg-6">
+
+        <!-- Elérhetőségi kártyák -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-sm-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title mb-2">📍 Cím</h5>
+                        <p class="mb-1">BidSphere Aukciós Ház</p>
+                        <p class="mb-0 text-muted">1061 Budapest, Andrássy út 12.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title mb-2">📞 Telefon</h5>
+                        <p class="mb-1">+36 30 123 4567</p>
+                        <p class="mb-0 text-muted">H–P: 9:00 – 18:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title mb-2">✉️ E-mail</h5>
+                        <p class="mb-1">info@bidsphere.hu</p>
+                        <p class="mb-0 text-muted">Általában 1 munkanapon belül válaszolunk.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title mb-2">🕒 Nyitvatartás</h5>
+                        <p class="mb-1">Hétfő – Péntek: 9:00 – 18:00</p>
+                        <p class="mb-0 text-muted">Személyes konzultáció előzetes egyeztetéssel.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Google Térkép -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2681.552302948737!2d19.059905076736197!3d47.50308747110873!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741dc7926d7e0f3%3A0xbbb5a0a67e693596!2sAndr%C3%A1ssy%20%C3%BAt%2012%2C%20Budapest!5e0!3m2!1shu!2shu!4v1733791200000"
+  width="100%"
+  height="320"
+  style="border:0; border-radius:12px;"
+  allowfullscreen=""
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JOBB OSZLOP: Kapcsolatfelvételi űrlap + FAQ -->
+    <div class="col-lg-6">
+
+        <!-- Kapcsolatfelvételi űrlap -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Írjon nekünk üzenetet</h4>
+                <p class="text-muted">
+                    Töltse ki az alábbi űrlapot, ha licittel, aukcióval vagy egy konkrét műtárggyal kapcsolatban érdeklődik.
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Név</label>
+                        <input type="text" name="nev" class="form-control" placeholder="Teljes neve">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">E-mail cím</label>
+                        <input type="email" name="email" class="form-control" placeholder="nev@example.com">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tárgy</label>
+                        <input type="text" name="targy" class="form-control" placeholder="Pl. Licitálással kapcsolatos kérdés">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Üzenet</label>
+                        <textarea name="uzenet" rows="4" class="form-control"
+                                  placeholder="Írja le röviden, miben segíthetünk…"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Üzenet küldése
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- GYIK / FAQ -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Gyakran ismételt kérdések</h4>
+
+                <div class="accordion" id="faqAccordion">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq1">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1Body" aria-expanded="true" aria-controls="faq1Body">
+                                Hogyan tudok licitálni?
+                            </button>
+                        </h2>
+                        <div id="faq1Body" class="accordion-collapse collapse show"
+                             aria-labelledby="faq1" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Licitálni csak regisztrált és bejelentkezett felhasználóként tud.
+                                Válassza ki a műtárgyat, kattintson a <strong>Licitálok</strong> gombra,
+                                majd adja meg az ajánlatát az űrlapon keresztül.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2Body" aria-expanded="false" aria-controls="faq2Body">
+                                Mi történik, ha megnyertem az aukciót?
+                            </button>
+                        </h2>
+                        <div id="faq2Body" class="accordion-collapse collapse"
+                             aria-labelledby="faq2" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Az aukció lezárása után értesítő e-mailt küldünk.
+                                Ebben minden információt megtalál a fizetés és az átvétel menetéről.
+                                A fizetés a rendszerünkben fiktív, de a folyamatot valósághűen modellezzük.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3Body" aria-expanded="false" aria-controls="faq3Body">
+                                Személyesen is meg tudom tekinteni a műtárgyakat?
+                            </button>
+                        </h2>
+                        <div id="faq3Body" class="accordion-collapse collapse"
+                             aria-labelledby="faq3" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Igen, előzetes időpont-egyeztetés után bemutatótermünkben
+                                személyesen is megtekintheti az aukcióra kerülő tételeket.
+                                Időpontfoglaláshoz használja az űrlapot vagy keressen minket e-mailben.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}

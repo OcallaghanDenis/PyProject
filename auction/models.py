@@ -40,12 +40,19 @@ class Velemeny(models.Model):
     nev = models.CharField(max_length=100)
     email = models.EmailField()
     uzenet = models.TextField()
+    csillag = models.IntegerField(default=5)  # ⭐ 1–5 értékelés
     kuldve = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.nev} ({self.csillag}⭐)"
+
 
     def __str__(self):
         return f"{self.nev} - {self.kuldve.strftime('%Y-%m-%d')}"
 
 class Munkatars(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
     nev = models.CharField(max_length=100)
     beosztas = models.CharField(max_length=100)
     kep = models.ImageField(upload_to='munkatarsak/', blank=True, null=True)
+    bio = models.TextField(blank=True, null=True)

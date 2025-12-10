@@ -4,64 +4,73 @@
 {% block title %}Műtárgyak{% endblock %}
 
 {% block content %}
+
 <h1 class="mb-4">Aukcióra benevezett műtárgyak</h1>
-<form method="GET" class="row mb-4">
+
+<!-- SZŰRŐK -->
+<form method="GET" class="row mb-4 g-3">
 
     <div class="col-md-6">
-        <input type="text" name="keres" class="form-control" 
+        <input type="text" name="keres" class="form-control"
                placeholder="Keresés név alapján…" value="{{ keres }}">
     </div>
 
     <div class="col-md-4">
         <select name="tipus" class="form-select">
-            <option value="">Összes típus</option>
-            <option value="festmény"  {% if tipus_szuro == "festmény" %}selected{% endif %}>Festmény</option>
-            <option value="ékszer"    {% if tipus_szuro == "ékszer" %}selected{% endif %}>Ékszer</option>
-            <option value="porcelán"  {% if tipus_szuro == "porcelán" %}selected{% endif %}>Porcelán</option>
+            <option value="" {% if tipus == "" %}selected{% endif %}>Összes</option>
+            <option value="festmény" {% if tipus == "festmény" %}selected{% endif %}>Festmény</option>
+            <option value="ékszer" {% if tipus == "ékszer" %}selected{% endif %}>Ékszer</option>
+            <option value="porcelán" {% if tipus == "porcelán" %}selected{% endif %}>Porcelán</option>
         </select>
     </div>
 
     <div class="col-md-2">
         <button class="btn btn-primary w-100" type="submit">Szűrés</button>
     </div>
-
 </form>
 
-<div class="row">
+<!-- MŰTÁRGYAK LISTÁZÁSA -->
+<div class="row gy-4">
     {% for m in page_obj %}
-    <div class="col-md-4 mb-4">
-    <div class="card h-100">
+    <div class="col-md-4 d-flex">
 
-        {% if m.kep %}
-            <img src="{{ m.kep.url }}" class="card-img-top" style="border-radius:12px 12px 0 0;">
-        {% else %}
-            <img src="https://via.placeholder.com/400x250?text=No+Image" class="card-img-top">
-        {% endif %}
+        <article class="auction-card shadow-sm w-100">
 
-        <div class="card-body">
-            <h5 class="card-title">{{ m.megnevezes }}</h5>
+            <div class="auction-img-wrapper">
+                {% if m.kep %}
+                    <img src="{{ m.kep.url }}" class="auction-img" alt="{{ m.megnevezes }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/400x250?text=No+Image" class="auction-img" alt="Placeholder kép">
+                {% endif %}
+            </div>
 
-            <p class="card-text mb-1"><strong>Típus:</strong> {{ m.tipus }}</p>
-            <p class="card-text mb-1"><strong>Induló ár:</strong> {{ m.indulo_ar|euro }}</p>
-            <p class="card-text mb-1"><strong>Legmagasabb licit:</strong> {{ m.legmagasabb_licit|euro }}</p>
+            <div class="auction-body">
+                <h5 class="auction-title">{{ m.megnevezes }}</h5>
 
-            <a href="/licit/{{ m.id }}/" class="btn btn-primary w-100 mt-3">
-                Licitálok
-            </a>
-        </div>
+                <div class="auction-info">
+                    <p><span class="label">Típus:</span> {{ m.tipus }}</p>
+                    <p><span class="label">Induló ár:</span> {{ m.indulo_ar|euro }}</p>
+                    <p class="highest-bid">
+                        <span class="label">Legmagasabb licit:</span> {{ m.legmagasabb_licit|euro }}
+                    </p>
+                </div>
 
-    </div>
-</div>
+                <a href="/licit/{{ m.id }}/" class="btn btn-primary btn-bid-fixed">
+                  Licitálok
+                </a>
+
+            </div>
+        </article>
 
     </div>
     {% empty %}
-        <p>Nincs megjeleníthető műtárgy.</p>
+        <p class="text-center">Nincs megjeleníthető műtárgy.</p>
     {% endfor %}
 </div>
 
 <!-- LAPOZÓ -->
-<nav aria-label="Műtárgyak lapozása">
-  <ul class="pagination justify-content-center mt-4">
+<nav aria-label="Műtárgyak lapozása" class="mt-4">
+  <ul class="pagination justify-content-center">
 
     {% if page_obj.has_previous %}
       <li class="page-item">
@@ -91,6 +100,5 @@
 
   </ul>
 </nav>
-
 
 {% endblock %}

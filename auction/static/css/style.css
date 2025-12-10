@@ -93,3 +93,211 @@ footer {
     margin-top: auto;
     text-align: center !important;
 }
+
+/* --- STAFF CARDS --- */
+
+.staff-card {
+    width: 100%;
+    max-width: 260px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+    transition: 0.25s ease;
+    padding: 24px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.staff-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+/* Profilkép */
+.staff-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #1E88E5;
+}
+
+/* Placeholder név első betűjével */
+.staff-img.placeholder {
+    background: #E3F2FD;
+    font-size: 3rem;
+    color: #1E88E5;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.auction-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.auction-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.auction-img-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.auction-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* legacy auction styles (auctions on cards) */
+.auction-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+}
+
+.auction-title {
+    font-size: 1.25rem;
+    font-family: "Poppins", sans-serif;
+    color: #0D47A1;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.auction-info p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+}
+
+.label {
+    font-weight: 600;
+    color: #1E88E5;
+}
+
+.highest-bid {
+    background: #E3F2FD;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-top: 8px;
+    display: block;
+}
+
+.highest-bid .label {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.auction-btn {
+    display: block;
+    text-align: center;
+    background: #1E88E5;
+    color: white;
+    padding: 10px;
+    margin-top: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.auction-btn:hover {
+    background: #0D47A1;
+}
+
+.auction-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.auction-card .card-img-top {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    background-color: #f0f0f0;
+}
+
+.auction-card .btn-bid-fixed {
+    margin-top: auto;
+    width: 100%;
+    display: block;
+    margin-bottom: 0;
+}
+
+.auction-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0D47A1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+/* --- ART CARD (EGYSÉGES KÁRTYÁK) --- */
+.art-card {
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.25s ease;
+    overflow: hidden;
+}
+
+.art-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.14);
+}
+
+.art-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background-color: #e8e8e8;
+}
+
+.art-card-body {
+    padding: 18px 20px;
+}
+
+.art-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0D47A1;
+    margin-bottom: 6px;
+}
+
+.art-meta {
+    font-size: 0.9rem;
+    color: #515A6A;
+    margin-bottom: 4px;
+}
+
+.btn-bid {
+    background: #1E88E5;
+    border: none;
+    padding: 10px 12px;
+    font-weight: 600;
+    border-radius: 10px;
+}
+.btn-bid:hover {
+    background: #1669BB;
+}

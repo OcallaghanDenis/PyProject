@@ -9,13 +9,6 @@ from django.core.paginator import Paginator
 from .models import Mutargy, Velemeny, Munkatars, Licit
 from .forms import LicitForm, VelemenyForm, RegisterForm
 
-
-def home(request):
-    return render(request, 'auction/home.html')
-
-def mutargyak(request):
-    return render(request, 'auction/mutargyak.html')
-
 def elerhetoseg(request):
     return render(request, 'auction/elerhetoseg.html')
 
@@ -24,18 +17,13 @@ def mutargyak(request):
     # 🔍 Kereső mező
     keres = request.GET.get('keres', '')  
 
-    # 🔽 Szűrő (típus)
-    tipus_szuro = request.GET.get('tipus', '')
-
     queryset = Mutargy.objects.all().order_by('arveres_ideje')
+    tipus = request.GET.get('tipus', '')  
 
-    # Ha van keresőkifejezés → szűrünk névre
     if keres:
         queryset = queryset.filter(megnevezes__icontains=keres)
-
-    # Ha van típus szűrés → szűrünk típusra
-    if tipus_szuro:
-        queryset = queryset.filter(tipus=tipus_szuro)
+    if tipus:
+        queryset = queryset.filter(tipus=tipus)
 
     # LAPOZÁS
     paginator = Paginator(queryset, 6)
@@ -45,25 +33,30 @@ def mutargyak(request):
     return render(request, 'auction/mutargyak.html', {
         'page_obj': page_obj,
         'keres': keres,
-        'tipus_szuro': tipus_szuro,
+        'tipus': tipus,
     })
 
-
+@login_required(login_url='/login/')
 def velemeny(request):
-    if request.method == 'POST':
+    if request.method == "POST":
         form = VelemenyForm(request.POST)
+
+        print("POST érkezett:", request.POST)  # DEBUG
+
         if form.is_valid():
-            form.save()
-            return render(request, 'auction/velemeny_koszonjuk.html')
+            print("FORM VALID")  # DEBUG
+            velemeny = form.save(commit=False)
+            velemeny.nev = request.user.username
+            velemeny.email = request.user.email
+            velemeny.save()
+            return redirect("velemeny")
+        else:
+            print("FORM HIBÁS:", form.errors)  # DEBUG
     else:
         form = VelemenyForm()
 
-    velemenyek = Velemeny.objects.order_by('-kuldve')
-    return render(request, 'auction/velemeny.html', {'form': form, 'velemenyek': velemenyek})
+    return render(request, "auction/velemeny.html", {"form": form})
 
-def munkatarsak(request):
-    lista = Munkatars.objects.all()
-    return render(request, 'auction/munkatarsak.html', {'munkatarsak': lista})
 
 @login_required(login_url='/login/')
 def licit(request, id):
@@ -107,15 +100,19 @@ def register(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
-            pwd = form.cleaned_data['password']
-            user.set_password(pwd)  # jelszó titkosítása
+            pwd = form.cleaned_data["password"]
+            user.set_password(pwd)    # <-- HASH ELKÉSZÜL !!!
             user.save()
+
             messages.success(request, "Sikeres regisztráció! Most már bejelentkezhet.")
-            return redirect('login')  # ezt majd elkészítjük
+            return redirect('login')
     else:
         form = RegisterForm()
 
     return render(request, 'auction/register.html', {'form': form})
+
+
+
 
 def login_view(request):
     if request.method == 'POST':
@@ -176,15 +173,6 @@ def stop_auction(request, id):
 
     return redirect('/mutargyak/')
 
-
-    # Ha volt licit, keressük meg a legmagasabb licitálót
-    # (egyszerűsített megoldás – csak azt a USER-t írjuk be, aki a legutóbbi licitet adta)
-    targy.aktiv_aukcio = False
-    targy.nyertes = request.user      # helyettesítjük a következő lépésben licitálóra
-    targy.nyertes_licit = targy.legmagasabb_licit
-    targy.save()
-
-    return redirect('/mutargyak/')
 def custom_404(request, exception):
     return render(request, "404.html", status=404)
 
@@ -192,4 +180,34 @@ def home(request):
     kiemeltek = Mutargy.objects.filter(kiemelt=True)[:5]  # max 5 kiemelt tétel
     return render(request, 'auction/home.html', {
         'kiemeltek': kiemeltek
+    })
+def munkatarsak(request):
+    lista = Munkatars.objects.all()
+    return render(request, 'auction/munkatarsak.html', {'munkatarsak': lista})
+from django.contrib.auth.decorators import login_required
+from .models import Licit  # ha más a neve, szólj
+
+@login_required
+def profil(request):
+     # Ha admin felhasználó → automatikus átirányítás az admin felületre
+    if request.user.is_staff or request.user.is_superuser:
+        return redirect('/admin/')
+    user = request.user
+
+    # Felhasználó licitjei
+    licitjei = Licit.objects.filter(felhasznalo=user).select_related('targy')
+
+    # Ki vezet a liciteknél?
+    eredmenyek = []
+    for l in licitjei:
+        highest = Licit.objects.filter(targy=l.targy).order_by('-osszeg').first()
+        eredmenyek.append({
+            'licit': l,
+            'targy': l.targy,
+            'en_vezetem': highest and highest.felhasznalo == user,
+        })
+
+    return render(request, "auction/profil.html", {
+        "user": user,
+        "eredmenyek": eredmenyek,
     })

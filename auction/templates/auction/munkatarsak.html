@@ -1,34 +1,38 @@
 {% extends "auction/base.html" %}
+{% load filters %}
 
-{% block title %}Munkatársak{% endblock %}
+{% block title %}Munkatársaink{% endblock %}
 
 {% block content %}
-<h1 class="mb-4 text-center">Munkatársaink</h1>
+<h1 class="mb-4 text-center">A BidSphere csapata</h1>
+<p class="text-center text-muted mb-5">
+    Tapasztalt művészeti szakértőink és árverezőink gondoskodnak az átlátható, izgalmas aukciókról.
+    Ismerd meg őket!
+ </p>
 
-<div class="row">
-    {% for m in munkatarsak %}
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 text-center p-3">
+<div class="row g-4 justify-content-center">
+    {% for munkatars in munkatarsak %}
+        <div class="col-sm-6 col-md-4 col-lg-3 d-flex justify-content-center">
+            <div class="staff-card text-center p-4 d-flex flex-column align-items-center w-100">
 
-                {% if m.kep %}
-                    <img src="{{ m.kep.url }}" class="rounded-circle mx-auto mb-3"
-                         style="width:120px; height:120px; object-fit:cover;">
+                {% if munkatars.kep %}
+                    <img src="{{ munkatars.kep.url }}" alt="{{ munkatars.nev }}" class="staff-img mb-3">
                 {% else %}
-                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
-                         style="width:120px; height:120px; background:#E3F2FD;">
-                        <span style="font-size:2.5rem; color:#1E88E5;">
-                            {{ m.nev|first }}
-                        </span>
+                    <div class="staff-img placeholder mb-3">
+                        {{ munkatars.nev|slice:":1"|upper }}
                     </div>
                 {% endif %}
 
-                <h5 class="card-title mb-1">{{ m.nev }}</h5>
-                <p class="text-muted">{{ m.beosztas }}</p>
+                <h5 class="mb-1">{{ munkatars.nev }}</h5>
+                <p class="text-muted mb-2">{{ munkatars.beosztas }}</p>
 
+                {% if munkatars.bio %}
+                    <p class="small text-muted mb-0">{{ munkatars.bio }}</p>
+                {% endif %}
             </div>
         </div>
     {% empty %}
-        <p class="text-center">Jelenleg nincsenek megjeleníthető munkatársak.</p>
+        <p class="text-center">Jelenleg nincs megjeleníthető munkatárs.</p>
     {% endfor %}
 </div>
 {% endblock %}

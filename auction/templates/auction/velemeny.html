@@ -1,55 +1,68 @@
 {% extends "auction/base.html" %}
-
-{% block title %}Vélemények{% endblock %}
+{% block title %}Vélemény írása{% endblock %}
 
 {% block content %}
-<h1 class="mb-4 text-center">Vélemények</h1>
 
-<div class="row">
-    <!-- BAL: űrlap -->
-    <div class="col-md-5 mb-4">
+<h1 class="mb-4 text-center">Vélemény írása</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
         <div class="card p-4 shadow-sm">
-            <h4 class="mb-3" style="color:#0D47A1;">Írja meg véleményét</h4>
+
+            <h4 class="mb-3" style="color:#0D47A1;">Hagyjon értékelést</h4>
 
             <form method="POST">
                 {% csrf_token %}
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Név</label>
-                    {{ form.nev }}
+
+                <!-- Csillagos értékelés -->
+                <label class="fw-semibold">Értékelés</label>
+                <div id="rating-stars" class="mb-3" style="font-size: 2rem; cursor: pointer; color: #FFD700;">
+                    ★ ★ ★ ★ ★
                 </div>
+
+                {{ form.csillag }}
+
+                <!-- Üzenet -->
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">E-mail</label>
-                    {{ form.email }}
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Üzenet</label>
+                    <label class="form-label fw-semibold">Vélemény</label>
                     {{ form.uzenet }}
                 </div>
 
                 <button class="btn btn-primary w-100 mt-2">Vélemény elküldése</button>
+
             </form>
         </div>
     </div>
-
-    <!-- JOBB: korábbi vélemények -->
-    <div class="col-md-7 mb-4">
-        <div class="card p-4 shadow-sm" style="max-height:500px; overflow-y:auto;">
-            <h4 class="mb-3" style="color:#0D47A1;">Korábbi vélemények</h4>
-
-            {% if velemenyek %}
-                {% for v in velemenyek %}
-                    <div class="mb-3 pb-3 border-bottom">
-                        <strong>{{ v.nev }}</strong>
-                        <span class="text-muted" style="font-size:0.9rem;">
-                            – {{ v.kuldve|date:"Y.m.d H:i" }}
-                        </span>
-                        <p class="mt-2 mb-0">{{ v.uzenet }}</p>
-                    </div>
-                {% endfor %}
-            {% else %}
-                <p>Még nem érkezett vélemény.</p>
-            {% endif %}
-        </div>
-    </div>
 </div>
+
+<!-- JAVASCRIPT – csillag értékelés -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const starsDiv = document.querySelector("#rating-stars");
+    const hiddenInput = document.querySelector("input[name='csillag']");
+
+    let currentRating = 5;
+    hiddenInput.value = 5;
+
+    const updateStars = (rating) => {
+        starsDiv.innerHTML = "";
+        for (let i = 1; i <= 5; i++) {
+            starsDiv.innerHTML += (i <= rating ? "★" : "☆");
+        }
+    };
+
+    starsDiv.addEventListener("click", (e) => {
+        if (e.target.textContent.trim() !== "") {
+            const clickedIndex = Array.from(starsDiv.childNodes).indexOf(e.target) + 1;
+            currentRating = clickedIndex;
+            hiddenInput.value = currentRating;
+            updateStars(currentRating);
+        }
+    });
+
+    updateStars(currentRating);
+});
+</script>
+
 {% endblock %}
