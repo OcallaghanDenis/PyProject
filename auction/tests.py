@@ -1,68 +1,72 @@
-# Create your tests here.
-from django.test import TestCase, Client
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
+from django.test import Client, TestCase
 from django.urls import reverse
-from .models import Mutargy, Licit
 from django.utils import timezone
 
+from .models import Licit, Mutargy
 
-class MutargyModelTest(TestCase):
-    def test_licit_emeles(self):
-        """Teszt: a legmagasabb licit helyesen frissül"""
 
-        targy = Mutargy.objects.create(
-            megnevezes="Festmény 1",
+class MutargyListViewTests(TestCase):
+    def setUp(self):
+        self.targy = Mutargy.objects.create(
+            megnevezes="Teszt festmény",
             tipus="festmény",
             indulo_ar=1000,
             arveres_ideje=timezone.now()
         )
 
-        # nincs licit még
-        self.assertEqual(targy.legmagasabb_licit, 0)
-
-        # licit érkezik
-        targy.legmagasabb_licit = 2000
-        targy.save()
-
-        targy.refresh_from_db()
-        self.assertEqual(targy.legmagasabb_licit, 2000)
-
-
-class MutargyakViewTest(TestCase):
-    def test_mutargyak_page_loads(self):
-        """Teszt: a műtárgyak oldal visszaad-e 200-as választ"""
-
-        response = self.client.get(reverse('mutargyak'))
+    def test_lista_oldal_el_erni(self):
+        response = self.client.get(reverse("mutargyak"))
         self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'auction/mutargyak.html')
+        self.assertContains(response, self.targy.megnevezes)
 
 
-class LicitPermissionTest(TestCase):
+class LicitalasPermissionTests(TestCase):
     def setUp(self):
         self.client = Client()
-
-        # Tárgy létrehozása
         self.targy = Mutargy.objects.create(
-            megnevezes="Próba ékszer",
+            megnevezes="Próba tárgy",
             tipus="ékszer",
             indulo_ar=5000,
             arveres_ideje=timezone.now()
         )
 
-    def test_licit_requires_login(self):
-        """Teszt: csak bejelentkezett felhasználó licitálhat"""
-
-        response = self.client.get(reverse('licit', args=[self.targy.id]))
-
-        # A nem bejelentkezett felhasználót átirányítja a login oldalra
+    def test_anonimus_redirect(self):
+        response = self.client.get(reverse("licitalas", args=[self.targy.id]))
         self.assertEqual(response.status_code, 302)
-        self.assertIn('/login', response.url)
+        self.assertIn(reverse("login"), response.url)
 
-    def test_logged_in_user_can_access_licit_page(self):
-        """Teszt: bejelentkezett felhasználó eléri a licit oldalt"""
 
-        user = User.objects.create_user(username='teszt', password='12345')
-        self.client.login(username='teszt', password='12345')
+class AuctionLifecycleTests(TestCase):
+    def setUp(self):
+        self.group = Group.objects.create(name="arverezok")
+        self.arverező = User.objects.create_user(username="arverező", password="titok")
+        self.arverező.groups.add(self.group)
+        self.bidder = User.objects.create_user(username="licitelo", password="titok")
+        self.targy = Mutargy.objects.create(
+            megnevezes="Minta porcelán",
+            tipus="porcelán",
+            indulo_ar=10000,
+            arveres_ideje=timezone.now()
+        )
+        self.client.force_login(self.arverező)
 
-        response = self.client.get(reverse('licit', args=[self.targy.id]))
-        self.assertEqual(response.status_code, 200)
+    def test_start_and_close_auction(self):
+        start_url = reverse("start_auction", args=[self.targy.id])
+        close_url = reverse("close_auction", args=[self.targy.id])
+
+        response = self.client.post(start_url)
+        self.assertEqual(response.status_code, 302)
+        self.targy.refresh_from_db()
+        self.assertTrue(self.targy.arveres_folyamatban)
+        self.assertFalse(self.targy.lezarva)
+
+        Licit.objects.create(targy=self.targy, felhasznalo=self.bidder, osszeg=20000)
+
+        response = self.client.post(close_url)
+        self.assertEqual(response.status_code, 302)
+        self.targy.refresh_from_db()
+        self.assertTrue(self.targy.lezarva)
+        self.assertFalse(self.targy.arveres_folyamatban)
+        self.assertEqual(self.targy.vevo, self.bidder)
+        self.assertEqual(self.targy.leuto_ar, 20000)

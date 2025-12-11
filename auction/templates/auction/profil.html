@@ -1,4 +1,5 @@
 {% extends "auction/base.html" %}
+{% load filters %}
 
 {% block title %}Profilom{% endblock %}
 
@@ -24,7 +25,19 @@
             <li class="list-group-item">
 
                 <strong>{{ e.targy.megnevezes }}</strong><br>
-                Licited: {{ e.licit.osszeg }} €
+                Licited: {{ e.licit.osszeg|euro }}
+                <div class="mt-2">
+                    <small class="text-muted">Jelenlegi legmagasabb: {{ e.aktualis_licit|euro }}</small>
+                </div>
+                <div class="mt-1">
+                    {% if e.status == "lezarva" %}
+                        <span class="badge bg-secondary">Lezárva</span>
+                    {% elif e.status == "fut" %}
+                        <span class="badge bg-success">Aktív aukció</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Még nem indult</span>
+                    {% endif %}
+                </div>
 
                 {% if e.en_vezetem %}
                     <span class="badge bg-success ms-2">Te vezeted!</span>
@@ -36,6 +49,21 @@
         </ul>
     {% else %}
         <p>Még nem tettél licitet.</p>
+    {% endif %}
+    <hr class="my-4">
+
+    <h4 class="mb-3">Megnyert tárgyaim</h4>
+    {% if nyert_targyak %}
+        <ul class="list-group">
+            {% for targy in nyert_targyak %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ targy.megnevezes }}</span>
+                    <span class="fw-semibold">{{ targy.leuto_ar|euro }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">Még nem nyertél meg licitet.</p>
     {% endif %}
 </div>
 

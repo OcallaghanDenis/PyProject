@@ -1,19 +1,33 @@
 from django.urls import path
-from . import views
+
+from .views import (
+    MutargyListView,
+    arverezoi_panel,
+    close_auction,
+    elerhetoseg,
+    home,
+    licitalas,
+    login_view,
+    logout_view,
+    munkatarsak,
+    profil,
+    register_view,
+    start_auction,
+    velemeny,
+)
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('munkatarsak/', views.munkatarsak, name='munkatarsak'),
-    path('mutargyak/', views.mutargyak, name='mutargyak'),
-    path('elerhetoseg/', views.elerhetoseg, name='elerhetoseg'),
-    path('velemeny/', views.velemeny, name='velemeny'),
-    path('licit/<int:id>/', views.licit, name='licit'),
-    path('register/', views.register, name='register'),
-    path('login/', views.login_view, name='login'),
-    path('logout/', views.logout_view, name='logout'),
-    path('start_auction/<int:id>/', views.start_auction, name='start_auction'),
-    path('stop_auction/<int:id>/', views.stop_auction, name='stop_auction'),
-    path('profil/', views.profil, name='profil'),
-
-
+    path("", home, name="home"),
+    path("mutargyak/", MutargyListView.as_view(), name="mutargyak"),
+    path("licitalas/<int:mutargy_id>/", licitalas, name="licitalas"),
+    path("register/", register_view, name="register"),
+    path("login/", login_view, name="login"),
+    path("logout/", logout_view, name="logout"),
+    path("munkatarsak/", munkatarsak, name="munkatarsak"),
+    path("velemeny/", velemeny, name="velemeny"),
+    path("elerhetoseg/", elerhetoseg, name="elerhetoseg"),
+    path("arverezes/", arverezoi_panel, name="arverezoi_panel"),
+    path("arverezes/start/<int:mutargy_id>/", start_auction, name="start_auction"),
+    path("arverezes/close/<int:mutargy_id>/", close_auction, name="close_auction"),
+    path("profil/", profil, name="profil"),
 ]

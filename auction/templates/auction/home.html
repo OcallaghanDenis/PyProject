@@ -11,15 +11,15 @@
 
 <div class="d-flex justify-content-center gap-3 mb-5">
 
-    <a href="/mutargyak/?tipus=festmény" class="btn btn-primary px-4 py-2">
+    <a href="{% url 'mutargyak' %}?tipus=festmény" class="btn btn-primary px-4 py-2">
         🎨 Festmények
     </a>
 
-    <a href="/mutargyak/?tipus=ékszer" class="btn btn-primary px-4 py-2">
+    <a href="{% url 'mutargyak' %}?tipus=ékszer" class="btn btn-primary px-4 py-2">
         💎 Ékszerek
     </a>
 
-    <a href="/mutargyak/?tipus=porcelán" class="btn btn-primary px-4 py-2">
+    <a href="{% url 'mutargyak' %}?tipus=porcelán" class="btn btn-primary px-4 py-2">
         🍶 Porcelánok
     </a>
 
@@ -48,7 +48,7 @@
                 <h5>{{ t.megnevezes }}</h5>
                 <p>Induló ár: {{ t.indulo_ar|euro }}  
                    <br>Jelenlegi licit: {{ t.legmagasabb_licit|euro }}</p>
-                <a href="/licit/{{ t.id }}/" class="btn btn-primary">Licitálok</a>
+                <a href="{% url 'licitalas' t.id %}" class="btn btn-primary">Licitálok</a>
             </div>
 
         </div>

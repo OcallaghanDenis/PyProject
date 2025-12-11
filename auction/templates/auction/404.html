@@ -1,0 +1,11 @@
+{% extends "auction/base.html" %}
+
+{% block title %}Oldal nem található{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-5 text-danger mb-3">404</h1>
+    <p class="lead mb-4">A keresett oldal sajnos nem található.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Vissza a főoldalra</a>
+</div>
+{% endblock %}

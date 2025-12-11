@@ -48,6 +48,16 @@
                 <h5 class="auction-title">{{ m.megnevezes }}</h5>
 
                 <div class="auction-info">
+                    <p>
+                        <span class="label">Státusz:</span>
+                        {% if m.lezarva %}
+                            <span class="badge bg-secondary">Lezárva</span>
+                        {% elif m.arveres_folyamatban %}
+                            <span class="badge bg-success">Licitálható</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Felkészülés</span>
+                        {% endif %}
+                    </p>
                     <p><span class="label">Típus:</span> {{ m.tipus }}</p>
                     <p><span class="label">Induló ár:</span> {{ m.indulo_ar|euro }}</p>
                     <p class="highest-bid">
@@ -55,7 +65,9 @@
                     </p>
                 </div>
 
-                <a href="/licit/{{ m.id }}/" class="btn btn-primary btn-bid-fixed">
+                <a href="{% url 'licitalas' m.id %}"
+                   class="btn btn-primary btn-bid-fixed {% if not m.arveres_folyamatban or m.lezarva %}disabled{% endif %}"
+                   {% if not m.arveres_folyamatban or m.lezarva %}aria-disabled="true" tabindex="-1"{% endif %}>
                   Licitálok
                 </a>
 

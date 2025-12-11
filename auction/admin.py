@@ -5,34 +5,16 @@ from .models import Mutargy, Licit, Velemeny, Munkatars
 @admin.register(Mutargy)
 class MutargyAdmin(admin.ModelAdmin):
     list_display = (
-        'megnevezes',
-        'tipus',
-        'indulo_ar_euro',
-        'legmagasabb_licit_euro',
-        'aktiv_aukcio',
-        'nyertes',
-        'nyertes_licit_euro',
+        "megnevezes",
+        "tipus",
+        "indulo_ar",
+        "arveres_ideje",
+        "lezarva",
+        "vevo",
+        "leuto_ar",
     )
-    list_filter = ('tipus', 'aktiv_aukcio')
-    search_fields = ('megnevezes',)
-
-    # Szép euró formázó
-    def format_euro(self, value):
-        if value is None:
-            return "-"
-        return f"{value:,.0f} €".replace(",", " ")
-
-    def indulo_ar_euro(self, obj):
-        return self.format_euro(obj.indulo_ar)
-    indulo_ar_euro.short_description = "Induló ár (€)"
-
-    def legmagasabb_licit_euro(self, obj):
-        return self.format_euro(obj.legmagasabb_licit)
-    legmagasabb_licit_euro.short_description = "Legmagasabb licit (€)"
-
-    def nyertes_licit_euro(self, obj):
-        return self.format_euro(obj.nyertes_licit)
-    nyertes_licit_euro.short_description = "Nyertes licit (€)"
+    list_filter = ("tipus", "lezarva")
+    search_fields = ("megnevezes",)
 
 
 @admin.register(Licit)

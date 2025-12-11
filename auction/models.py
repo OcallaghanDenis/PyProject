@@ -1,5 +1,4 @@
 from django.db import models
-from django.core.validators import MinValueValidator
 from django.contrib.auth.models import User
 
 class Mutargy(models.Model):
@@ -15,16 +14,21 @@ class Mutargy(models.Model):
     arveres_ideje = models.DateTimeField()
     kep = models.ImageField(upload_to='mutargyak/', blank=True, null=True)
     legmagasabb_licit = models.IntegerField(default=0)
-
-    # 🔥 ÚJ MEZŐK – AUKCIÓ KEZELÉSE
-    aktiv_aukcio = models.BooleanField(default=False)
-    nyertes = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL)
-    nyertes_licit = models.IntegerField(null=True, blank=True)
+    arveres_folyamatban = models.BooleanField(default=False)
+    lezarva = models.BooleanField(default=False)
+    vevo = models.ForeignKey(
+        User,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='megvasarolt_targyak'
+    )
+    leuto_ar = models.IntegerField(null=True, blank=True)
     kiemelt = models.BooleanField(default=False)
-
 
     def __str__(self):
         return f"{self.megnevezes} ({self.tipus})"
+
 
 class Licit(models.Model):
     targy = models.ForeignKey(Mutargy, on_delete=models.CASCADE, related_name="licitek")
@@ -40,15 +44,11 @@ class Velemeny(models.Model):
     nev = models.CharField(max_length=100)
     email = models.EmailField()
     uzenet = models.TextField()
-    csillag = models.IntegerField(default=5)  # ⭐ 1–5 értékelés
+    csillag = models.IntegerField(default=5)
     kuldve = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.nev} ({self.csillag}⭐)"
-
-
-    def __str__(self):
-        return f"{self.nev} - {self.kuldve.strftime('%Y-%m-%d')}"
 
 class Munkatars(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)

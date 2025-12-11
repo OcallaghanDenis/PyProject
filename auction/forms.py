@@ -1,6 +1,7 @@
 from django import forms
 from .models import Velemeny
 from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
 
 
 class VelemenyForm(forms.ModelForm):
@@ -25,29 +26,26 @@ class LicitForm(forms.Form):
     )
 
 
-class RegisterForm(forms.ModelForm):
-    password = forms.CharField(
-        widget=forms.PasswordInput(attrs={"class": "form-control"}),
-        label="Jelszó"
-    )
-    password2 = forms.CharField(
-        widget=forms.PasswordInput(attrs={"class": "form-control"}),
-        label="Jelszó ismét"
+class RegisterForm(UserCreationForm):
+    email = forms.EmailField(
+        required=True,
+        widget=forms.EmailInput(attrs={"class": "form-control"}),
+        label="Email cím"
     )
 
-    class Meta:
+    class Meta(UserCreationForm.Meta):
         model = User
-        fields = ("username", "email")
-        widgets = {
-            "username": forms.TextInput(attrs={"class": "form-control"}),
-            "email": forms.EmailInput(attrs={"class": "form-control"}),
-        }
+        fields = ("username", "email", "password1", "password2")
 
-    def clean(self):
-        cleaned_data = super().clean()
-        p1 = cleaned_data.get("password")
-        p2 = cleaned_data.get("password2")
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].widget.attrs.update({"class": "form-control"})
+        self.fields["password1"].widget.attrs.update({"class": "form-control"})
+        self.fields["password2"].widget.attrs.update({"class": "form-control"})
 
-        if p1 and p2 and p1 != p2:
-            raise forms.ValidationError("A két jelszó nem egyezik.")
-        return cleaned_data
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.email = self.cleaned_data["email"]
+        if commit:
+            user.save()
+        return user
